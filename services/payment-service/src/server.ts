@@ -351,7 +351,7 @@ app.post("/api/payments/:id/callback", async (req, res) => {
       [eventId]
     );
 
-    if (duplicate.rowCount > 0) {
+    if ((duplicate.rowCount ?? 0) > 0) {
       await client.query("COMMIT");
       return res.json({
         message: "Duplicate callback ignored.",

@@ -127,7 +127,7 @@ async function allocateCandidate(event: any) {
       [candidateId]
     );
 
-    if (existing.rowCount > 0) {
+    if ((existing.rowCount ?? 0) > 0) {
       await client.query("COMMIT");
       return "already-allocated";
     }
