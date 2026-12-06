@@ -11,7 +11,8 @@
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f",
     "infra:status": "docker compose ps",
-    "health": "node scripts/health-check.mjs"
+    "health": "node scripts/health-check.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "amqplib": "^2.4.3",
